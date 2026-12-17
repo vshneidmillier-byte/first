@@ -1,0 +1,53 @@
+{
+  "// how": "node tools/sfx/sfx.mjs build art/duck/sounds.json public/sfx/duck",
+  "quack": {
+    "// ": "a quack is a nasal note that drops: thin square wave, falling pitch, a little vibrato",
+    "params": { "wave_type": 0, "p_duty": 0.15, "p_base_freq": 0.42, "p_freq_ramp": -0.22, "p_vib_strength": 0.25, "p_vib_speed": 0.6, "p_env_attack": 0.02, "p_env_sustain": 0.14, "p_env_punch": 0.4, "p_env_decay": 0.2, "p_lpf_freq": 0.7, "p_hpf_freq": 0.15 }
+  },
+  "honk": {
+    "params": { "wave_type": 1, "p_base_freq": 0.27, "p_freq_ramp": -0.06, "p_vib_strength": 0.15, "p_vib_speed": 0.5, "p_env_sustain": 0.3, "p_env_punch": 0.3, "p_env_decay": 0.25, "p_lpf_freq": 0.6 }
+  },
+  "flap": {
+    "params": { "wave_type": 3, "p_base_freq": 0.18, "p_freq_ramp": -0.2, "p_env_sustain": 0.05, "p_env_decay": 0.14, "p_lpf_freq": 0.25 },
+    "peak": 0.3
+  },
+  "takeoff": { "preset": "jump", "seed": 1 },
+  "ding": { "preset": "pickupCoin", "seed": 3, "peak": 0.6 },
+  "equip": { "preset": "blipSelect", "seed": 5, "peak": 0.5 },
+  "splash": {
+    "params": { "wave_type": 3, "p_base_freq": 0.45, "p_freq_ramp": -0.3, "p_env_sustain": 0.1, "p_env_decay": 0.4, "p_hpf_freq": 0.3, "p_lpf_freq": 0.8 },
+    "peak": 0.6
+  },
+  "nom": { "preset": "blipSelect", "seed": 1, "peak": 0.6 },
+  "bonk": { "preset": "hitHurt", "seed": 6 },
+  "zap": {
+    "params": { "wave_type": 3, "p_base_freq": 0.75, "p_freq_ramp": -0.35, "p_env_sustain": 0.12, "p_env_punch": 0.6, "p_env_decay": 0.45, "p_pha_offset": 0.3, "p_pha_ramp": -0.2 }
+  },
+  "whoosh": {
+    "params": { "wave_type": 3, "p_base_freq": 0.3, "p_freq_ramp": 0.18, "p_freq_dramp": -0.05, "p_env_attack": 0.3, "p_env_sustain": 0.2, "p_env_decay": 0.5, "p_lpf_freq": 0.5 }
+  },
+  "ufo": {
+    "params": { "wave_type": 2, "p_base_freq": 0.3, "p_freq_ramp": 0.12, "p_vib_strength": 0.6, "p_vib_speed": 0.55, "p_env_attack": 0.15, "p_env_sustain": 0.5, "p_env_decay": 0.4 }
+  },
+  "womp": {
+    "// ": "one note of a sad trombone; the game plays it four times, each lower",
+    "params": { "wave_type": 1, "p_base_freq": 0.26, "p_freq_ramp": -0.04, "p_vib_strength": 0.12, "p_vib_speed": 0.45, "p_env_attack": 0.05, "p_env_sustain": 0.32, "p_env_decay": 0.2, "p_lpf_freq": 0.45 },
+    "peak": 0.6
+  },
+  "cashout": { "preset": "powerUp", "seed": 5 },
+  "coin": { "preset": "pickupCoin", "seed": 2, "peak": 0.45 },
+  "note": {
+    "// ": "the tune's lead: a short pluck at 440 Hz (A); the game changes its rate for other notes",
+    "params": { "wave_type": 0, "p_duty": 0.25, "p_base_freq": 0.3516, "p_env_sustain": 0.08, "p_env_punch": 0.2, "p_env_decay": 0.3 },
+    "peak": 0.5
+  },
+  "bass": {
+    "params": { "wave_type": 0, "p_duty": 0.5, "p_base_freq": 0.1758, "p_env_sustain": 0.16, "p_env_decay": 0.28, "p_lpf_freq": 0.35 },
+    "peak": 0.6
+  },
+  "wind": {
+    "// ": "one second of soft noise, looped by the game",
+    "params": { "wave_type": 3, "p_base_freq": 0.12, "p_env_sustain": 0.66, "p_env_decay": 0, "p_lpf_freq": 0.18 },
+    "peak": 0.5
+  }
+}

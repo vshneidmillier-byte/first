@@ -1,0 +1,59 @@
+// The board: a raised stone block hides each cell; an open cell is a pit.
+size 16 16
+
+frame tile_hidden 100
+kkkkkkkkkkkkkkkk
+kaaaaaaaaaaaaadk
+kaddddddddddddek
+kaddddddddadddek
+kadddadddddaddek
+kaddddddddddddek
+kaddddddddddddek
+kadddddddeddddek
+kaddddddeeddddek
+kaddddddddddddek
+kadaddddddddddek
+kaddddddddddedek
+kaddddddddddddek
+kaddddddddddddek
+kdeeeeeeeeeeeeek
+kkkkkkkkkkkkkkkk
+
+// the same block, lit: each grey moves one step up the ramp (order matters)
+frame tile_hover 100 = tile_hidden swap a w swap d a swap e d
+
+frame tile_open 100
+kkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkk
+kkeeeeeeeeeeeeek
+kkeeeeeeeeeeeeek
+kkeeeneeeeeeeeek
+kkeeeeeeeeeeeeek
+kkeeeeeeeeeneeek
+kkeeeeeeeeeeeeek
+kkeeeeeeeeeeeeek
+kkeeeeeneeeeeeek
+kkeeeeeeeeeeeeek
+kkeneeeeeeeeeeek
+kkeeeeeeeeeeneek
+kkeeeeeeeeeeeeek
+kkeeeeeeeeeeeeek
+kkkkkkkkkkkkkkkk
+
+frame cave 100
+kkkkkkkkkkkkkkkk
+kkkkkknkkkkkkkkk
+kkkkkkkkkkkkekkk
+kkekkkkkkkkkkkkk
+kkkkkkkkknkkkkkk
+kkkkkkkkkkkkkkkk
+kkkkkekkkkkkkknk
+kkkkkkkkkkkkkkkk
+knkkkkkkkkkekkkk
+kkkkkkkkkkkkkkkk
+kkkkkkkknkkkkkkk
+kkkekkkkkkkkkkkk
+kkkkkkkkkkkkkekk
+kkkkkknkkkkkkkkk
+kkkkkkkkkkekkkkk
+kkkkkkkkkkkkkkkk

@@ -1,0 +1,20 @@
+// Sweetie 16 by GrafxKid: one palette for every sprite of the game.
+// One character per colour. Ramps (dark -> light), so shading is a step
+// along a row:  purple-red-orange-yellow | greens | blues | greys
+. none
+k #1a1c2c   // black-blue: outlines, deepest shadow
+p #5d275d   // purple
+r #b13e53   // red
+o #ef7d57   // orange
+y #ffcd75   // yellow
+l #a7f070   // light green
+g #38b764   // green
+t #257179   // teal
+n #29366f   // navy
+b #3b5dc9   // blue
+s #41a6f6   // sky
+c #73eff7   // cyan
+w #f4f4f4   // white
+a #94b0c2   // light grey
+d #566c86   // grey
+e #333c57   // dark grey

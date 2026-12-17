@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+/* ---- Steam Punk Casino --------------------------------
+   The wrapper re-colours the shared tokens, so every shadcn component
+   inside it turns brass and leather; the sp-* classes add the metalwork. */
+
+.steampunk {
+    --background: oklch(0.19 0.03 55);
+    --foreground: oklch(0.91 0.05 85);
+    --card: oklch(0.24 0.035 55);
+    --card-foreground: oklch(0.91 0.05 85);
+    --popover: oklch(0.24 0.035 55);
+    --popover-foreground: oklch(0.91 0.05 85);
+    --primary: oklch(0.78 0.12 82);
+    --primary-foreground: oklch(0.2 0.03 55);
+    --secondary: oklch(0.33 0.05 60);
+    --secondary-foreground: oklch(0.91 0.05 85);
+    --muted: oklch(0.29 0.04 55);
+    --muted-foreground: oklch(0.74 0.06 80);
+    --accent: oklch(0.36 0.06 60);
+    --accent-foreground: oklch(0.95 0.05 85);
+    --destructive: oklch(0.62 0.19 30);
+    --border: oklch(0.6 0.1 78 / 45%);
+    --input: oklch(0.6 0.1 78 / 45%);
+    --ring: oklch(0.78 0.12 82);
+    --radius: 0.25rem;
+
+    --sp-brass: linear-gradient(135deg, #f6dc8c 0%, #b8862f 45%, #6b4514 100%);
+    --sp-brass-flat: linear-gradient(180deg, #e6c36a 0%, #b8862f 55%, #8a5d1c 100%);
+
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    color: var(--foreground);
+    background:
+        radial-gradient(ellipse at 20% 0%, oklch(0.34 0.07 60 / 70%), transparent 55%),
+        radial-gradient(ellipse at 90% 100%, oklch(0.3 0.08 45 / 60%), transparent 50%),
+        repeating-linear-gradient(92deg, oklch(0 0 0 / 0%) 0 22px, oklch(0 0 0 / 14%) 22px 23px),
+        oklch(0.19 0.03 55);
+}
+
+/* a riveted plate */
+.steampunk .sp-panel {
+    border: 2px solid #8a5d1c;
+    border-radius: 6px;
+    background: linear-gradient(180deg, oklch(0.27 0.04 55), oklch(0.21 0.03 55));
+    box-shadow:
+        inset 0 0 0 1px oklch(0.85 0.12 85 / 35%),
+        inset 0 0 40px oklch(0 0 0 / 45%),
+        0 6px 18px oklch(0 0 0 / 45%);
+}
+
+.steampunk .sp-rivet {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1b8, #b8862f 55%, #4a2f0d);
+    box-shadow: 0 1px 1px oklch(0 0 0 / 60%);
+}
+
+.steampunk .sp-heading {
+    color: var(--primary);
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+}
+
+.steampunk .sp-brass-text {
+    background: var(--sp-brass);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 oklch(0 0 0 / 55%));
+}
+
+.steampunk .sp-gear {
+    animation: sp-spin 24s linear infinite;
+}
+.steampunk .sp-gear-reverse {
+    animation: sp-spin 16s linear infinite reverse;
+}
+@keyframes sp-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .steampunk .sp-gear,
+    .steampunk .sp-gear-reverse {
+        animation: none;
+    }
+}
+
+/* one wheel of the balance counter */
+.steampunk .sp-wheel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 2.7rem;
+    border: 1px solid #8a5d1c;
+    border-radius: 3px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #f3e3b3;
+    background: linear-gradient(180deg, #0f0a05 0%, #3a2a17 48%, #0f0a05 52%, #2a1c0d 100%);
+    box-shadow: inset 0 0 6px oklch(0 0 0 / 80%);
+}
+
+.steampunk .sp-button {
+    border: 1px solid #5a3a10;
+    background: var(--sp-brass-flat);
+    color: #2a1a0c;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    box-shadow:
+        inset 0 1px 0 #fff1b8,
+        0 2px 0 #4a2f0d;
+}
+.steampunk .sp-button:hover {
+    filter: brightness(1.1);
+}
+.steampunk .sp-button:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 1px 0 #fff1b8;
+}
+
+/* a game in the lobby: a brass picture frame over an engraved nameplate */
+.steampunk .sp-tile {
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+.steampunk .sp-tile:hover,
+.steampunk .sp-tile:focus-visible {
+    transform: translateY(-4px);
+    filter: drop-shadow(0 0 14px oklch(0.8 0.14 80 / 55%));
+}
+.steampunk .sp-frame {
+    border: 7px solid transparent;
+    border-radius: 6px;
+    background:
+        linear-gradient(#1a1008, #1a1008) padding-box,
+        var(--sp-brass) border-box;
+    box-shadow:
+        inset 0 0 0 1px #3b2409,
+        0 3px 8px oklch(0 0 0 / 55%);
+}
+.steampunk .sp-picture {
+    filter: sepia(0.55) saturate(1.15) contrast(1.05) brightness(0.92);
+    transition: filter 0.25s ease;
+}
+.steampunk .sp-tile:hover .sp-picture,
+.steampunk .sp-tile-active .sp-picture {
+    filter: sepia(0.15) saturate(1.2);
+}
+.steampunk .sp-glass {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(125deg, oklch(1 0 0 / 22%) 0%, transparent 32%, transparent 70%, oklch(0 0 0 / 35%) 100%);
+}
+.steampunk .sp-nameplate {
+    margin: -3px 10px 0;
+    border: 1px solid #5a3a10;
+    border-radius: 0 0 5px 5px;
+    background: var(--sp-brass-flat);
+    color: #2a1a0c;
+    box-shadow:
+        inset 0 1px 0 #fff1b8,
+        0 2px 5px oklch(0 0 0 / 50%);
+}
+.steampunk .sp-tile-active .sp-frame {
+    box-shadow:
+        0 0 0 2px #f6dc8c,
+        0 0 18px oklch(0.8 0.14 80 / 70%);
+}
+
+/* the site header: a brass rail over dark leather */
+.steampunk .sp-topbar {
+    border-bottom: 2px solid #8a5d1c;
+    background: linear-gradient(180deg, oklch(0.26 0.04 55), oklch(0.17 0.03 55));
+    box-shadow:
+        inset 0 -1px 0 oklch(0.85 0.12 85 / 35%),
+        0 6px 16px oklch(0 0 0 / 50%);
+}
+.steampunk .sp-purse {
+    border: 1px solid #8a5d1c;
+    border-radius: 999px;
+    color: #f3e3b3;
+    background: linear-gradient(180deg, #0f0a05, #2a1c0d);
+    box-shadow: inset 0 0 6px oklch(0 0 0 / 80%);
+}
+.steampunk .sp-purse .sp-button {
+    border-radius: 999px;
+}
+.steampunk .sp-avatar {
+    border-radius: 50%;
+    color: #2a1a0c;
+    background: var(--sp-brass);
+    box-shadow:
+        inset 0 1px 0 #fff1b8,
+        0 0 0 2px #3b2409;
+}
+/* Play and Demo over a game's picture */
+.steampunk .sp-overlay {
+    opacity: 0;
+    background: oklch(0.12 0.02 55 / 72%);
+    transition: opacity 0.18s ease;
+}
+.steampunk .sp-tile:hover .sp-overlay,
+.steampunk .sp-tile:focus-within .sp-overlay {
+    opacity: 1;
+}
+@media (hover: none) {
+    /* no hover on a phone: the buttons are always there */
+    .steampunk .sp-overlay {
+        opacity: 1;
+        background: linear-gradient(180deg, transparent 30%, oklch(0.12 0.02 55 / 80%));
+        justify-content: flex-end;
+    }
+}
+.steampunk .sp-footer {
+    border-top: 1px solid oklch(0.6 0.1 78 / 35%);
+    background: oklch(0.15 0.025 55);
+}
+.steampunk .sp-age {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-weight: 700;
+}

@@ -1,0 +1,13 @@
+{
+  "// how": "preset + seed picks a sound; 'set' overrides single parameters; 'params' writes one from scratch. Rebuild: node tools/sfx/sfx.mjs build art/mines/sounds.json public/sfx/mines",
+  "start": { "preset": "jump", "seed": 2 },
+  "pick": { "preset": "blipSelect", "seed": 7, "peak": 0.5 },
+  "gem": { "preset": "pickupCoin", "seed": 3 },
+  "bomb": { "preset": "explosion", "seed": 4, "set": { "p_env_decay": 0.6 } },
+  "cashout": { "preset": "powerUp", "seed": 5 },
+  "lose": { "preset": "hitHurt", "seed": 1, "set": { "p_env_decay": 0.45 }, "peak": 0.7 },
+  "hover": {
+    "params": { "wave_type": 0, "p_base_freq": 0.55, "p_env_attack": 0, "p_env_sustain": 0.1, "p_env_decay": 0.17, "p_duty": 0.5, "p_hpf_freq": 0.2 },
+    "peak": 0.25
+  }
+}
