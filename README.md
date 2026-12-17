@@ -1,21 +1,30 @@
-# Next.js template
+# Hackathon Portal
 
-This is a Next.js template with shadcn/ui.
+A small gambling platform in one Next.js app: a game provider, a core
+(aggregator) and two casinos, with four games.
 
-## Adding components
+- **Games:** Fruit Slot, Crash, Gem Mines, Duck Out!
+- **Casinos:** Test Casino (shows the integration) and Steam Punk Casino (what a player sees)
+- **Stack:** Next.js, shadcn/ui, Hono routes, SQLite, PixiJS
 
-To add components to your app, run the following command:
+## Run
+
+Needs Node.js 22 and pnpm.
 
 ```bash
-npx shadcn@latest add button
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+## Check
 
-## Using components
-
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button";
+```bash
+pnpm test
+pnpm typecheck
 ```
+
+## Where to read more
+
+- The "How it works" page in the portal: the components and the money flow.
+- `AGENTS.md`: notes for coding agents, including debug cheats and demo mode.
+- `docs/pixel-art.md`, `docs/game-sfx.md`: how the art and the sounds are made.
