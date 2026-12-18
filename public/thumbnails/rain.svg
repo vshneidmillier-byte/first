@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#0d2229"/>
+  <polygon points="0,170 60,90 120,150 200,70 280,140 340,90 400,130 400,300 0,300" fill="#143a3c"/>
+  <g stroke="#cff7ff" stroke-opacity="0.5" stroke-width="1.5">
+    <line x1="40" y1="20" x2="36" y2="36"/><line x1="110" y1="40" x2="106" y2="56"/><line x1="170" y1="10" x2="166" y2="26"/>
+    <line x1="240" y1="30" x2="236" y2="46"/><line x1="300" y1="15" x2="296" y2="31"/><line x1="360" y1="45" x2="356" y2="61"/>
+    <line x1="80" y1="70" x2="76" y2="86"/><line x1="330" y1="80" x2="326" y2="96"/>
+  </g>
+  <g fill="#3fe0d0" fill-opacity="0.75">
+    <rect x="112" y="80" width="64" height="120"/><rect x="224" y="80" width="64" height="120"/>
+  </g>
+  <g fill="#b9fff6"><rect x="112" y="80" width="64" height="3"/><rect x="224" y="80" width="64" height="3"/></g>
+  <g fill="#4a5058" stroke="#2b2f35" stroke-width="2">
+    <rect x="64" y="80" width="48" height="160"/><rect x="176" y="80" width="48" height="160"/><rect x="288" y="80" width="48" height="160"/>
+    <rect x="112" y="200" width="64" height="40"/><rect x="224" y="200" width="64" height="40"/>
+  </g>
+  <g fill="#6f9a3a"><rect x="62" y="76" width="52" height="8"/><rect x="174" y="76" width="52" height="8"/><rect x="286" y="76" width="52" height="8"/></g>
+  <text x="200" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f3e6cf" letter-spacing="3">RAIN RIDGE</text>
+</svg>

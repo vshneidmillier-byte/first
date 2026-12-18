@@ -78,6 +78,38 @@ export type MirrorsRoundResponse = {
   balance: number
 }
 
+export type RainConfig = {
+  id: string
+  name: string
+  type: "slot"
+  variant: "rain"
+  columns: number
+  maxHeight: number
+  /** out of 100: the chance the relief folds over and it rains again */
+  fold: number
+  /** pays[drops]: what that many drops pay, × the bet */
+  pays: number[]
+  bets: number[]
+  rtp: number
+  currency: string
+}
+
+export type RainRoundResponse = {
+  roundId: string
+  bet: number
+  /** column heights, 1…maxHeight, left to right */
+  heights: number[]
+  /** water standing on each column after the first rain */
+  first: number[]
+  /** whether the relief folded over (peaks became valleys) for a second rain */
+  fold: boolean
+  /** water on each column of the folded relief, or null */
+  second: number[] | null
+  drops: number
+  totalWin: number
+  balance: number
+}
+
 /** One line of the provider's game list. */
 export type GameSummary = {
   id: string
@@ -132,7 +164,7 @@ export type MinesConfig = {
   multipliers: Record<number, number[]>
 }
 
-export type GameConfig = SlotConfig | CrashConfig | MinesConfig | DogsConfig | MirrorsConfig
+export type GameConfig = SlotConfig | CrashConfig | MinesConfig | DogsConfig | MirrorsConfig | RainConfig
 
 export type SessionResponse = {
   sessionId: string

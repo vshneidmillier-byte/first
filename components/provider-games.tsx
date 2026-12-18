@@ -61,6 +61,36 @@ function GameDetails({ id }: { id: string }) {
     )
   }
 
+  if ("fold" in config) {
+    return (
+      <Card className="max-w-2xl">
+        <CardHeader>
+          <CardTitle>{config.name}</CardTitle>
+          <CardDescription>
+            {config.columns} columns, heights 1…{config.maxHeight} · RTP{" "}
+            {(config.rtp * 100).toFixed(2)}% (exact)
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <div>
+            <span className="text-muted-foreground">Bets: </span>
+            {config.bets.map((bet) => money(bet, config.currency)).join(" · ")}
+          </div>
+          <div>
+            <span className="text-muted-foreground">Rain: </span>
+            water stays in the dips between higher columns; each cell is a drop. In{" "}
+            {config.fold}% of spins the relief folds over (peaks become valleys) and it rains
+            again; drops add up
+          </div>
+          <div>
+            <span className="text-muted-foreground">Drops 0…{config.pays.length - 1}: </span>
+            <span className="font-mono">{config.pays.map((m) => `×${m}`).join("  ")}</span>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
   if ("crystals" in config) {
     return (
       <Card className="max-w-2xl">

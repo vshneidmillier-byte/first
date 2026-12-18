@@ -21,6 +21,7 @@ import {
   SOURCE,
   mirrorsRtp,
 } from "./mirrors-math"
+import { COLUMNS, FOLD, MAX_HEIGHT, PAYS as RAIN_PAYS, RAIN_BETS, rainRtp } from "./rain-math"
 import { BETS, LINES, PAYS, REELS, ROWS, exactRtp } from "./math"
 import {
   MINES_BETS,
@@ -36,6 +37,7 @@ import {
 const slotRtp = exactRtp()
 const dogsReturn = dogsRtp()
 const mirrorsReturn = mirrorsRtp()
+const rainReturn = rainRtp()
 
 const GAMES: Record<string, { summary: GameSummary; config: GameConfig }> = {
   "fruit-slot": {
@@ -110,6 +112,31 @@ const GAMES: Record<string, { summary: GameSummary; config: GameConfig }> = {
       pays: MIRROR_PAYS,
       bets: MIRROR_BETS,
       rtp: mirrorsReturn,
+      currency: "EUR",
+    },
+  },
+  rain: {
+    summary: {
+      id: "rain",
+      name: "Rain Ridge",
+      type: "slot",
+      rtp: rainReturn,
+      details: "a relief rises and it rains: the more drops the dips hold, the more it pays",
+      bets: RAIN_BETS,
+      launchUrl: "/play/rain",
+      thumbnailUrl: "/thumbnails/rain.svg",
+    },
+    config: {
+      id: "rain",
+      name: "Rain Ridge",
+      type: "slot",
+      variant: "rain",
+      columns: COLUMNS,
+      maxHeight: MAX_HEIGHT,
+      fold: FOLD,
+      pays: RAIN_PAYS,
+      bets: RAIN_BETS,
+      rtp: rainReturn,
       currency: "EUR",
     },
   },

@@ -8,6 +8,7 @@ import { registerCheats, takeCheat } from "./cheats"
 import { registerCrash } from "./crash"
 import { registerDogs } from "./dogs"
 import { registerMirrors } from "./mirrors"
+import { registerRain } from "./rain"
 import { registerMines } from "./mines"
 import { getGame, listGames } from "./games"
 import { BETS, spin, spinUntil, type Rng } from "./math"
@@ -139,6 +140,7 @@ export function createProvider(options: ProviderOptions = {}) {
 
   registerDogs(app, rng)
   registerMirrors(app, rng)
+  registerRain(app, rng)
 
   // ---- debug cheats (off in production) ----------------------------------
 
