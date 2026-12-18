@@ -11,7 +11,9 @@ import { coreStore, resetCore } from "./core/store"
 import { clearEvents, eventsAfter, operatorSecret, setTransport, sign } from "./internal"
 import { key, operatorStore, resetOperator } from "./operator/store"
 import { crashPointFor, multiplierAt } from "./provider/crash-math"
+import { dogsRtp, evaluateYard } from "./provider/dogs-math"
 import { minesMultiplier, placeMines } from "./provider/mines-math"
+import { MAX_HITS, PAYS as MIRROR_PAYS, litBy, mirrorsRtp, shine } from "./provider/mirrors-math"
 import { STRIP } from "./provider/math"
 import { resetProvider } from "./provider/store"
 
@@ -64,7 +66,7 @@ async function launch(app: App, gameId = "fruit-slot", casino = CASINO) {
   const res = await post(app, `/operator/${casino}/launch`, { playerId: "player-1", gameId })
   expect(res.status).toBe(200)
   const { token, launchUrl } = await res.json()
-  expect(launchUrl).toMatch(new RegExp(`^/play(/crash|/duck|/mines)?\\?token=${token}$`))
+  expect(launchUrl).toMatch(new RegExp(`^/play(/crash|/duck|/mines|/dogs|/mirrors)?\\?token=${token}$`))
   return token as string
 }
 
@@ -138,9 +140,11 @@ describe("a round through provider, core and operator", () => {
   it("offers the provider's games in the operator lobby, through the core", async () => {
     const app = start()
     const lobby = await get<CatalogueGame[]>(app, `/operator/${CASINO}/games`)
-    expect(lobby.map((game) => game.id)).toEqual(["fruit-slot", "crash", "duck", "mines"])
+    expect(lobby.map((game) => game.id)).toEqual(["fruit-slot", "dogs", "mirrors", "crash", "duck", "mines"])
     expect(lobby[0]).toMatchObject({ providerId: "demo-studio", launchUrl: "/play", thumbnailUrl: "/thumbnails/fruit-slot.svg" })
-    expect(lobby[1]).toMatchObject({ type: "crash", launchUrl: "/play/crash" })
+    expect(lobby[1]).toMatchObject({ type: "slot", launchUrl: "/play/dogs" })
+    expect(lobby[2]).toMatchObject({ type: "slot", launchUrl: "/play/mirrors" })
+    expect(lobby[3]).toMatchObject({ type: "crash", launchUrl: "/play/crash" })
     expect(await get(app, "/core/games")).toEqual(lobby)
   })
 
@@ -434,6 +438,123 @@ describe("two casinos", () => {
     expect((await post(app, "/provider/spin", { sessionId: there.sessionId, bet: 100 })).status).toBe(502)
     expect((await post(app, "/provider/spin", { sessionId: here.sessionId, bet: 100 })).status).toBe(200)
     expect(balance(OTHER)).toBe(OTHER_START)
+  })
+})
+
+describe("dog houses", () => {
+  // each house rolls 0..99: sleep 0-39, puppy 40-61, hound 62-78, poodle 79-90, golden 91-96, wolf 97-99
+  const ring = async (app: App, bet = 100) => {
+    const { sessionId } = await openSession(app, "dogs")
+    const res = await post(app, "/provider/dogs/ring", { sessionId, bet })
+    return { res, body: await res.json() }
+  }
+
+  it("returns about 96%, computed exactly", () => {
+    expect(dogsRtp()).toBeGreaterThan(0.95)
+    expect(dogsRtp()).toBeLessThan(0.97)
+  })
+
+  it("pays three or more of a breed anywhere, and breeds add up", () => {
+    const yard = ["puppy", "sleep", "hound", "puppy", "hound", "sleep", "puppy", "hound", "wolf"] as const
+    const { wins, totalWin } = evaluateYard([...yard], 100)
+    expect(wins).toEqual([
+      { dog: "puppy", cells: [0, 3, 6], amount: 50 },
+      { dog: "hound", cells: [2, 4, 7], amount: 100 },
+    ])
+    expect(totalWin).toBe(150)
+  })
+
+  it("takes the bet and pays a full yard of puppies through the casino", async () => {
+    const app = start([40])
+    const { res, body } = await ring(app)
+    expect(res.status).toBe(200)
+    expect(body.yard).toEqual(Array(9).fill("puppy"))
+    expect(body.totalWin).toBe(25_000) // 9 puppies: × 250
+    expect(balance()).toBe(START - 100 + 25_000)
+    expect(body.balance).toBe(balance())
+  })
+
+  it("pays nothing when everyone sleeps", async () => {
+    const app = start([0])
+    const { body } = await ring(app)
+    expect(body).toMatchObject({ yard: Array(9).fill("sleep"), wins: [], totalWin: 0 })
+    expect(balance()).toBe(START - 100)
+  })
+
+  it("refuses an unknown bet and a session of another game", async () => {
+    const app = start([0])
+    expect((await ring(app, 77)).res.status).toBe(400)
+    const { sessionId } = await openSession(app, "fruit-slot")
+    const res = await post(app, "/provider/dogs/ring", { sessionId, bet: 100 })
+    expect(res.status).toBe(400)
+  })
+
+  it("rings a big win on a cheat", async () => {
+    const app = start([0])
+    const { sessionId } = await openSession(app, "dogs")
+    expect((await post(app, "/provider/cheat", { sessionId, slot: "big" })).status).toBe(200)
+    const body = await (await post(app, "/provider/dogs/ring", { sessionId, bet: 100 })).json()
+    expect(body.totalWin).toBeGreaterThanOrEqual(2_000)
+  })
+})
+
+describe("mirror lights", () => {
+  // rng: the first number picks the first mirror (0-9); then, after each mirror,
+  // a roll 0-99 (below 28 the light leaves the ring) and the pick of the next free mirror
+  const shineOnce = async (app: App, bet = 100) => {
+    const { sessionId } = await openSession(app, "mirrors")
+    const res = await post(app, "/provider/mirrors/spin", { sessionId, bet })
+    return { res, body: await res.json() }
+  }
+
+  it("returns about 96%, computed exactly over every path", () => {
+    expect(mirrorsRtp()).toBeGreaterThan(0.95)
+    expect(mirrorsRtp()).toBeLessThan(0.97)
+  })
+
+  it("lights the crystals the beam crosses", () => {
+    // mirrors 0 and 5 face each other across the ring: that beam crosses the middle crystal
+    expect(litBy([0, 5])).toContain(3)
+    expect(litBy([])).toEqual([])
+  })
+
+  it("lets the light out of the ring after the first mirror on a low roll", () => {
+    expect(shine(100, () => 0).path).toEqual([0])
+  })
+
+  it("never hits more than MAX_HITS mirrors, nor one mirror twice", () => {
+    const stops = [3, 99]
+    let i = 0
+    const { path } = shine(100, () => stops[i++ % stops.length])
+    expect(path).toEqual([3, 4, 5, 6, 7, 8])
+    expect(path).toHaveLength(MAX_HITS)
+  })
+
+  it("takes the bet and pays the lit crystals through the casino", async () => {
+    const app = start([3, 99])
+    const { res, body } = await shineOnce(app)
+    expect(res.status).toBe(200)
+    expect(body.path).toEqual([3, 4, 5, 6, 7, 8])
+    expect(body.lit).toEqual(litBy(body.path))
+    expect(body.totalWin).toBe(Math.floor(MIRROR_PAYS[body.lit.length] * 100))
+    expect(balance()).toBe(START - 100 + body.totalWin)
+    expect(body.balance).toBe(balance())
+  })
+
+  it("refuses an unknown bet and a session of another game", async () => {
+    const app = start([0])
+    expect((await shineOnce(app, 77)).res.status).toBe(400)
+    const { sessionId } = await openSession(app, "dogs")
+    const res = await post(app, "/provider/mirrors/spin", { sessionId, bet: 100 })
+    expect(res.status).toBe(400)
+  })
+
+  it("shines a big win on a cheat", async () => {
+    const app = start([0])
+    const { sessionId } = await openSession(app, "mirrors")
+    expect((await post(app, "/provider/cheat", { sessionId, slot: "big" })).status).toBe(200)
+    const body = await (await post(app, "/provider/mirrors/spin", { sessionId, bet: 100 })).json()
+    expect(body.totalWin).toBeGreaterThanOrEqual(2_000)
   })
 })
 

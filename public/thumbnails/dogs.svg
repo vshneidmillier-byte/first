@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#7ec850"/>
+  <rect width="400" height="120" fill="#9fd8ff"/>
+  <g font-size="44" text-anchor="middle" font-family="Apple Color Emoji, Segoe UI Emoji, sans-serif">
+    <g transform="translate(80 70)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">🐶</text></g>
+    <g transform="translate(200 70)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">💤</text></g>
+    <g transform="translate(320 70)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">🐩</text></g>
+    <g transform="translate(80 190)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">💤</text></g>
+    <g transform="translate(200 190)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">🐺</text></g>
+    <g transform="translate(320 190)"><polygon points="-42,0 0,-30 42,0" fill="#b5502f"/><rect x="-34" y="0" width="68" height="56" fill="#d98a4a"/><text y="48">🐶</text></g>
+  </g>
+  <rect x="0" y="262" width="400" height="38" fill="#00000080"/>
+  <text x="200" y="289" font-size="26" font-weight="bold" fill="#fff" text-anchor="middle" font-family="sans-serif">🔔 DOG HOUSES</text>
+</svg>

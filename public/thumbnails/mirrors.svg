@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#0b1230"/>
+  <circle cx="200" cy="140" r="112" fill="none" stroke="#d9a441" stroke-width="12"/>
+  <g fill="#cfd8e6" stroke="#d9a441" stroke-width="2">
+    <rect x="182" y="36" width="36" height="8" transform="rotate(20 200 40)"/>
+    <rect x="272" y="76" width="36" height="8" transform="rotate(-50 290 80)"/>
+    <rect x="92" y="96" width="36" height="8" transform="rotate(70 110 100)"/>
+    <rect x="282" y="176" width="36" height="8" transform="rotate(10 300 180)"/>
+    <rect x="102" y="196" width="36" height="8" transform="rotate(-30 120 200)"/>
+  </g>
+  <polyline points="200,215 200,40 290,80 110,100 300,180" fill="none" stroke="#ffd27a" stroke-width="10" stroke-opacity="0.25"/>
+  <polyline points="200,215 200,40 290,80 110,100 300,180" fill="none" stroke="#fff4d6" stroke-width="3"/>
+  <g fill="#5ff3ff"><polygon points="200,118 208,126 205,136 195,136 192,126"/><polygon points="160,86 168,94 165,104 155,104 152,94"/><polygon points="248,60 256,68 253,78 243,78 240,68"/></g>
+  <g fill="#2a4bd7"><polygon points="150,160 158,168 155,178 145,178 142,168"/><polygon points="250,160 258,168 255,178 245,178 242,168"/></g>
+  <circle cx="200" cy="215" r="14" fill="#ffd27a" fill-opacity="0.35"/><circle cx="200" cy="215" r="6" fill="#fff4d6"/>
+  <text x="200" y="285" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#f4d58d" letter-spacing="3">MIRROR LIGHTS</text>
+</svg>

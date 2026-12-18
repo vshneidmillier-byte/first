@@ -9,6 +9,18 @@ import {
   GROWTH_PER_SECOND,
   MAX_MULTIPLIER,
 } from "./crash-math"
+import { DOG_BETS, HOUSES, ODDS, PAYS as DOG_PAYS, dogsRtp } from "./dogs-math"
+import {
+  CRYSTALS,
+  CRYSTAL_R,
+  ESCAPE,
+  MAX_HITS,
+  MIRROR_AT,
+  MIRROR_BETS,
+  PAYS as MIRROR_PAYS,
+  SOURCE,
+  mirrorsRtp,
+} from "./mirrors-math"
 import { BETS, LINES, PAYS, REELS, ROWS, exactRtp } from "./math"
 import {
   MINES_BETS,
@@ -22,6 +34,8 @@ import {
 // the operator lobby pick it up from GET /games.
 
 const slotRtp = exactRtp()
+const dogsReturn = dogsRtp()
+const mirrorsReturn = mirrorsRtp()
 
 const GAMES: Record<string, { summary: GameSummary; config: GameConfig }> = {
   "fruit-slot": {
@@ -44,6 +58,58 @@ const GAMES: Record<string, { summary: GameSummary; config: GameConfig }> = {
       lines: LINES,
       bets: BETS,
       rtp: slotRtp,
+      currency: "EUR",
+    },
+  },
+  dogs: {
+    summary: {
+      id: "dogs",
+      name: "Dog Houses",
+      type: "slot",
+      rtp: dogsReturn,
+      details: "ring the bell: 3 or more dogs of a breed anywhere in the yard pay",
+      bets: DOG_BETS,
+      launchUrl: "/play/dogs",
+      thumbnailUrl: "/thumbnails/dogs.svg",
+    },
+    config: {
+      id: "dogs",
+      name: "Dog Houses",
+      type: "slot",
+      variant: "dogs",
+      houses: HOUSES,
+      pays: DOG_PAYS,
+      odds: ODDS,
+      bets: DOG_BETS,
+      rtp: dogsReturn,
+      currency: "EUR",
+    },
+  },
+  mirrors: {
+    summary: {
+      id: "mirrors",
+      name: "Mirror Lights",
+      type: "slot",
+      rtp: mirrorsReturn,
+      details: "spin the mirrors: the more crystals the light crosses, the more it pays",
+      bets: MIRROR_BETS,
+      launchUrl: "/play/mirrors",
+      thumbnailUrl: "/thumbnails/mirrors.svg",
+    },
+    config: {
+      id: "mirrors",
+      name: "Mirror Lights",
+      type: "slot",
+      variant: "mirrors",
+      mirrors: MIRROR_AT,
+      source: SOURCE,
+      crystals: CRYSTALS,
+      crystalRadius: CRYSTAL_R,
+      escape: ESCAPE,
+      maxHits: MAX_HITS,
+      pays: MIRROR_PAYS,
+      bets: MIRROR_BETS,
+      rtp: mirrorsReturn,
       currency: "EUR",
     },
   },

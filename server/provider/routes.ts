@@ -6,6 +6,8 @@ import type { ExchangeResponse, WalletResponse } from "@/lib/contracts/wallet"
 import { isOk, reply } from "../internal"
 import { registerCheats, takeCheat } from "./cheats"
 import { registerCrash } from "./crash"
+import { registerDogs } from "./dogs"
+import { registerMirrors } from "./mirrors"
 import { registerMines } from "./mines"
 import { getGame, listGames } from "./games"
 import { BETS, spin, spinUntil, type Rng } from "./math"
@@ -132,6 +134,11 @@ export function createProvider(options: ProviderOptions = {}) {
   // ---- Gem Mines --------------------------------------------------------
 
   registerMines(app, rng)
+
+  // ---- Dog Houses -------------------------------------------------------
+
+  registerDogs(app, rng)
+  registerMirrors(app, rng)
 
   // ---- debug cheats (off in production) ----------------------------------
 

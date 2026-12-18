@@ -61,6 +61,70 @@ function GameDetails({ id }: { id: string }) {
     )
   }
 
+  if ("crystals" in config) {
+    return (
+      <Card className="max-w-2xl">
+        <CardHeader>
+          <CardTitle>{config.name}</CardTitle>
+          <CardDescription>
+            {config.mirrors.length} mirrors, {config.crystals.length} crystals · RTP{" "}
+            {(config.rtp * 100).toFixed(2)}% (exact)
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <div>
+            <span className="text-muted-foreground">Bets: </span>
+            {config.bets.map((bet) => money(bet, config.currency)).join(" · ")}
+          </div>
+          <div>
+            <span className="text-muted-foreground">Light: </span>
+            hits a random mirror, then after each mirror leaves the ring with {config.escape}%
+            or goes on to another one, {config.maxHits} mirrors at most
+          </div>
+          <div>
+            <span className="text-muted-foreground">Crystals lit 0…{config.crystals.length}: </span>
+            <span className="font-mono">{config.pays.map((m) => `×${m}`).join("  ")}</span>
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
+  if ("houses" in config) {
+    return (
+      <Card className="max-w-2xl">
+        <CardHeader>
+          <CardTitle>{config.name}</CardTitle>
+          <CardDescription>
+            {config.houses} dog houses · RTP {(config.rtp * 100).toFixed(2)}% (exact)
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <div>
+            <span className="text-muted-foreground">Bets: </span>
+            {config.bets.map((bet) => money(bet, config.currency)).join(" · ")}
+          </div>
+          <div>
+            <span className="text-muted-foreground">Each house: </span>
+            {Object.entries(config.odds)
+              .map(([cell, odds]) => `${cell} ${odds}%`)
+              .join(" · ")}
+          </div>
+          {Object.entries(config.pays).map(([dog, pays]) => (
+            <div key={dog}>
+              <span className="text-muted-foreground">{dog} ×3…×9: </span>
+              <span className="font-mono">{pays.map((m) => `×${m}`).join("  ")}</span>
+            </div>
+          ))}
+          <div>
+            <span className="text-muted-foreground">Win: </span>
+            3 or more dogs of a breed anywhere, × the bet; breeds add up
+          </div>
+        </CardContent>
+      </Card>
+    )
+  }
+
   if (config.type === "mines") {
     return (
       <Card className="max-w-2xl">

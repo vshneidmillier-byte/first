@@ -14,6 +14,70 @@ export type LineWin = {
 
 export type GameType = "slot" | "crash" | "mines"
 
+/** Dog Houses: what a house holds after the bell. */
+export type DogId = "puppy" | "hound" | "poodle" | "golden" | "wolf"
+export type DogCell = DogId | "sleep"
+/** three or more dogs of one breed, anywhere in the yard */
+export type DogWin = { dog: DogId; cells: number[]; amount: number }
+
+export type DogsConfig = {
+  id: string
+  name: string
+  type: "slot"
+  variant: "dogs"
+  houses: number
+  /** pays[dog][n - 3]: what n dogs of that breed pay, × the bet */
+  pays: Record<DogId, number[]>
+  /** out of 100: what one house holds after the bell */
+  odds: Record<DogCell, number>
+  bets: number[]
+  rtp: number
+  currency: string
+}
+
+export type DogsRoundResponse = {
+  roundId: string
+  bet: number
+  /** nine houses, row by row */
+  yard: DogCell[]
+  wins: DogWin[]
+  totalWin: number
+  balance: number
+}
+
+/** Mirror Lights: a point in ring units (mirrors on the circle of radius 1, y down). */
+export type Point = { x: number; y: number }
+
+export type MirrorsConfig = {
+  id: string
+  name: string
+  type: "slot"
+  variant: "mirrors"
+  mirrors: Point[]
+  source: Point
+  crystals: Point[]
+  crystalRadius: number
+  /** out of 100: after each mirror, the chance the light leaves the ring */
+  escape: number
+  maxHits: number
+  /** pays[n]: what n lit crystals pay, × the bet */
+  pays: number[]
+  bets: number[]
+  rtp: number
+  currency: string
+}
+
+export type MirrorsRoundResponse = {
+  roundId: string
+  bet: number
+  /** the mirrors the light hits, in order; after the last one it leaves the ring */
+  path: number[]
+  /** the crystals the beam crossed */
+  lit: number[]
+  totalWin: number
+  balance: number
+}
+
 /** One line of the provider's game list. */
 export type GameSummary = {
   id: string
@@ -68,7 +132,7 @@ export type MinesConfig = {
   multipliers: Record<number, number[]>
 }
 
-export type GameConfig = SlotConfig | CrashConfig | MinesConfig
+export type GameConfig = SlotConfig | CrashConfig | MinesConfig | DogsConfig | MirrorsConfig
 
 export type SessionResponse = {
   sessionId: string
